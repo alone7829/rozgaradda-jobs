@@ -32,6 +32,7 @@ jobs:
           TAVILY_KEY: ${{ secrets.TAVILY_KEY }}
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           QSHEET: ${{ secrets.QSHEET }}
-      - name: next run (GitHub schedule bharosemand nahi)
+      - name: next run
         run: gh workflow run engine.yml --ref main -R ${{ github.repository }}
-        env: { GH_TOKEN: ${{ github.token }} }
+        env:
+          GH_TOKEN: ${{ github.token }}
