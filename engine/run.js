@@ -1,6 +1,6 @@
 // RozgarAdda GitHub engine: Code.js ko Node me Apps Script shims ke saath chalata hai
 const fs = require('fs'), vm = require('vm'), cp = require('child_process'), os = require('os'), path = require('path');
-const KEYS = ['GEMINI_KEY','GROQ_KEY','MISTRAL_KEY','OR_KEY','CF_TOKEN','CF_URL','JINA_KEY','SERPER_KEY','EXA_KEY','TAVILY_KEY','GH_TOKEN','TG_TOKEN','TG_CHAT','FB_TOKEN','FB_PAGE','IG_ID','QSHEET','CEREBRAS_KEY','SAMBA_KEY','SERPAPI_KEY'];
+const KEYS = ['GEMINI_KEY','GROQ_KEY','MISTRAL_KEY','OR_KEY','CF_TOKEN','CF_URL','JINA_KEY','SERPER_KEY','EXA_KEY','TAVILY_KEY','GH_TOKEN','TG_TOKEN','TG_CHAT','FB_TOKEN','FB_PAGE','IG_ID','QSHEET','CEREBRAS_KEY','SAMBA_KEY','SERPAPI_KEY','SF_KEY','DEEPSEEK_KEY'];
 const T0 = Date.now(), LIMIT = +(process.env.RUN_MIN || 24) * 60000;
 let state = {}; const S8 = b => Array.from(b, x => x > 127 ? x - 256 : x), U8 = a => Buffer.from(a.map(x => x & 255));
 const toBuf = x => Buffer.isBuffer(x) ? x : Array.isArray(x) ? U8(x) : Buffer.from(String(x));
