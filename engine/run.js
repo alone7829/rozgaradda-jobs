@@ -34,7 +34,7 @@ global.MailApp = { sendEmail() { } }; global.Session = { getEffectiveUser: () =>
 global.DriveApp = new Proxy({}, { get: () => () => { throw new Error('DriveApp n/a'); } });
 // Code.js load + engine patches (sheet ke neeche se kaam, taaki Apps Script se takkar na ho)
 let src = fs.readFileSync(__dirname + '/Code.js', 'utf8');
-src = src.replace(".sort((a, b) => /news\\.google/.test(a.content) - /news\\.google/.test(b.content)).slice(0, 60)", ".sort((a, b) => (/news\\.google/.test(a.content) - /news\\.google/.test(b.content)) || (b.row - a.row)).slice(0, 60)").replace("range: 'Q!C' + f[0]", "range: 'Q!C' + RMAP(f[0])");
+src = src.replace(".sort((a, b) => /news\\.google/.test(a.content) - /news\\.google/.test(b.content)).slice(0, 60)", ".sort((a, b) => (/news\\.google/.test(a.content) - /news\\.google/.test(b.content)) || (b.row - a.row)).slice(0, 60)").replace("range: 'Q!C' + f[0]", "range: 'Q!C' + RMAP(f[0])").replace("(JSON.parse(UrlFetchApp.fetch(A + '?status=draft&view=ADMIN&fetchBodies=true&maxResults=500&fields=items(id,title,labels,content)', { headers: H }).getContentText()).items || [])", "[]"); // ENGINE_NO_DRAFTS: drafts sirf Apps Script dekhe
 vm.runInThisContext(src, { filename: 'Code.js' });
 // row number badal sakte hain (Apps Script bhi rows delete karta hai) -> title se dobara dhoondo
 const RT = {}; const oqi = qItems; qItems = () => { const r = oqi(); r.forEach(x => RT[x.row] = x.title); return r; };
