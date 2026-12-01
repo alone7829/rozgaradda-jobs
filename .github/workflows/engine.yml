@@ -1,6 +1,6 @@
 name: engine
 on:
-  schedule: [{ cron: '7 */2 * * *' }]
+  schedule: [{ cron: '7 * * * *' }]
   workflow_dispatch:
 concurrency: { group: engine, cancel-in-progress: false }
 jobs:
@@ -14,7 +14,7 @@ jobs:
         with: { node-version: 20 }
       - run: node engine/run.js
         env:
-          RUN_MIN: '15'
+          RUN_MIN: '20'
           G_CLIENT_ID: ${{ secrets.G_CLIENT_ID }}
           G_CLIENT_SECRET: ${{ secrets.G_CLIENT_SECRET }}
           G_REFRESH: ${{ secrets.G_REFRESH }}
@@ -30,3 +30,6 @@ jobs:
           TAVILY_KEY: ${{ secrets.TAVILY_KEY }}
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           QSHEET: ${{ secrets.QSHEET }}
+          SF_KEY: ${{ secrets.SF_KEY }}
+          DEEPSEEK_KEY: ${{ secrets.DEEPSEEK_KEY }}
+          SAMBA_KEY: ${{ secrets.SAMBA_KEY }}
