@@ -1,0 +1,17 @@
+name: cleanup
+on:
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: engine }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node engine/cleanup.js
+        env:
+          G_CLIENT_ID: ${{ secrets.G_CLIENT_ID }}
+          G_CLIENT_SECRET: ${{ secrets.G_CLIENT_SECRET }}
+          G_REFRESH: ${{ secrets.G_REFRESH }}
