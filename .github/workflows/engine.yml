@@ -35,3 +35,4 @@ jobs:
           SF_KEY: ${{ secrets.SF_KEY }}
           DEEPSEEK_KEY: ${{ secrets.DEEPSEEK_KEY }}
           SAMBA_KEY: ${{ secrets.SAMBA_KEY }}
+          NV_KEY: ${{ secrets.NV_KEY }}
