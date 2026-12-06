@@ -36,3 +36,4 @@ jobs:
           DEEPSEEK_KEY: ${{ secrets.DEEPSEEK_KEY }}
           SAMBA_KEY: ${{ secrets.SAMBA_KEY }}
           NV_KEY: ${{ secrets.NV_KEY }}
+          POLL_KEY: ${{ secrets.POLL_KEY }}
