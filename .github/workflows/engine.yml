@@ -37,3 +37,4 @@ jobs:
           SAMBA_KEY: ${{ secrets.SAMBA_KEY }}
           NV_KEY: ${{ secrets.NV_KEY }}
           POLL_KEY: ${{ secrets.POLL_KEY }}
+          COHERE_KEY: ${{ secrets.COHERE_KEY }}
