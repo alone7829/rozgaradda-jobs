@@ -1,6 +1,6 @@
 name: engine
 on:
-  schedule: [{ cron: '7 * * * *'→ Runs at 7 minutes past the hour }]
+  schedule: [{ cron: '7 * * * *'}]
   workflow_dispatch:
   repository_dispatch:
     types: [run]
