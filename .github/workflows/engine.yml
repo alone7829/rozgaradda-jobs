@@ -8,7 +8,7 @@ concurrency: { group: engine, cancel-in-progress: false }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 58
+    timeout-minutes: 29
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: engine }
@@ -16,7 +16,7 @@ jobs:
         with: { node-version: 20 }
       - run: node engine/run.js
         env:
-          RUN_MIN: '50'
+          RUN_MIN: '20'
           G_CLIENT_ID: ${{ secrets.G_CLIENT_ID }}
           G_CLIENT_SECRET: ${{ secrets.G_CLIENT_SECRET }}
           G_REFRESH: ${{ secrets.G_REFRESH }}
