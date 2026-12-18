@@ -29,6 +29,7 @@ const PROPS = { getProperty: k => KEYS.includes(k) ? (process.env[k] || null) : 
 global.PropertiesService = { getScriptProperties: () => PROPS, getUserProperties: () => PROPS };
 let TOK = '', TEXP = 0; const tok = () => { if (Date.now() < TEXP) return TOK; const r = JSON.parse(fetch('https://oauth2.googleapis.com/token', { method: 'post', payload: { client_id: process.env.G_CLIENT_ID, client_secret: process.env.G_CLIENT_SECRET, refresh_token: process.env.G_REFRESH, grant_type: 'refresh_token' }, muteHttpExceptions: true }).getContentText()); if (!r.access_token) throw new Error('OAuth fail: ' + (r.error || '?')); TOK = r.access_token; TEXP = Date.now() + (r.expires_in - 300) * 1000; return TOK; };
 global.ScriptApp = { getOAuthToken: tok, getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyMinutes: () => ({ create() { } }), everyHours: () => ({ create() { } }), atHour: () => ({ everyDays: () => ({ create() { } }) }) }) }), deleteTrigger() { } };
+global.CacheService = { getScriptCache: () => { const M = global.__CM || (global.__CM = {}); return { get: k => (k in M ? M[k] : null), put: (k, v) => { M[k] = String(v); }, remove: k => { delete M[k]; } }; } };
 global.LockService = { getScriptLock: () => ({ tryLock: () => true, waitLock() { }, releaseLock() { } }) };
 global.MailApp = { sendEmail() { } }; global.Session = { getEffectiveUser: () => ({ getEmail: () => 'rozgaradda.info@gmail.com' }) };
 global.DriveApp = new Proxy({}, { get: () => () => { throw new Error('DriveApp n/a'); } });
