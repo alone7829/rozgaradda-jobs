@@ -1313,7 +1313,7 @@ function expMark() { const H = { Authorization: 'Bearer ' + ScriptApp.getOAuthTo
     const code = UrlFetchApp.fetch(A + '/' + x.id, { method: 'patch', contentType: 'application/json', headers: H, muteHttpExceptions: true, payload: JSON.stringify({ labels: (x.labels || []).filter(l => l != 'Latest Jobs').concat(['Expired']), content: c.indexOf('अंतिम तिथि निकल चुकी है') >= 0 ? c : w + c }) }).getResponseCode(); n++; Logger.log('EXP ' + code + ' ' + x.title.slice(0, 50)); }); Logger.log('EXPMARK ' + n); }
 
 // GitHub ka schedule bharosemand nahi: har ghante khud engine chalwao (repository_dispatch)
-function kickEngine() { Logger.log('KICK ' + gh('post', GHR + '/dispatches', { event_type: 'run' }).getResponseCode()); }
+function kickEngine() { if (capLeft() <= 0) return Logger.log('KICK skip window'); Logger.log('KICK ' + gh('post', GHR + '/dispatches', { event_type: 'run' }).getResponseCode()); }
 
 // AI ne jo drafts rok diye (AI_TRIED) aur 2 din se purane hain, unhe roz delete karo
 function draftClean(days) { const H = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, A = 'https://www.googleapis.com/blogger/v3/blogs/' + BID + '/posts', tr = JSON.parse(TGP.getProperty('AI_TRIED') || '[]'), lim = new Date(Date.now() - (days == null ? 2 : days) * 864e5).toISOString(); let n = 0;
