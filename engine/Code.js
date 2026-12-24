@@ -1338,7 +1338,7 @@ function dailyReport() { const d = Utilities.formatDate(new Date(), 'Asia/Kolkat
 
 function pdfQ(id) { const q = JSON.parse(TGP.getProperty('PDFQ') || '[]'); if (id && q.indexOf(id) < 0) { q.push(id); TGP.setProperty('PDFQ', JSON.stringify(q.slice(-200))); } return q; }
 
-function gKeys() { return ['GEMINI_KEY', 'GEMINI_KEY2', 'GEMINI_KEY3', 'GEMINI_KEY4', 'GEMINI_KEY5'].map(k => TGP.getProperty(k)).filter(Boolean); }
+function gKeys() { return ['GEMINI_KEY'].concat(Array.from({ length: 19 }, (_, i) => 'GEMINI_KEY' + (i + 2))).map(k => TGP.getProperty(k)).filter(Boolean); }
 function gIdx() { const d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd'), v = (TGP.getProperty('GKI') || '').split(':'); return v[0] == d ? +v[1] || 0 : 0; }
 function gk() { const K = gKeys(); return K[Math.min(gIdx(), K.length - 1)]; }
 function gOut() { const K = gKeys(), i = gIdx(), d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd'); if (i + 1 < K.length) { TGP.setProperty('GKI', d + ':' + (i + 1)); Logger.log('GKEY next ' + (i + 2) + '/' + K.length); return true; } TGP.setProperty('GKI', d + ':0'); TGP.setProperty('GQ', String(Date.now())); Logger.log('GKEY all ' + K.length + ' out'); return false; }
