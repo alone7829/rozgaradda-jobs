@@ -1,6 +1,8 @@
 name: engine
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '10,40 1-16 * * *'
   repository_dispatch:
     types: [run]
 concurrency: { group: engine, cancel-in-progress: false }
