@@ -16,7 +16,7 @@ global.Utilities = {
   formatDate: (d, tz, f) => { const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(d).forEach(x => p[x.type] = x.value); const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p.month - 1];
     return f.replace(/yyyy|MMMM|MMM|MM|dd|HH|mm|ss|d/g, t => ({ yyyy: p.year, MMMM: new Intl.DateTimeFormat('en', { month: 'long', timeZone: tz }).format(d), MMM: M, MM: p.month, dd: p.day, HH: p.hour == '24' ? '00' : p.hour, mm: p.minute, ss: p.second, d: String(+p.day) })[t]); } };
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'f'));
-function fetch(url, o = {}) { const a = ['-s', '-S', '--max-time', String(o.__t || 60), '-o', TMP + '/b', '-D', TMP + '/h', '-w', '%{http_code}', '-X', (o.method || 'get').toUpperCase(), '-A', 'Mozilla/5.0 (compatible; Google-Apps-Script)'];
+function fetch(url, o = {}) { const a = ['-s', '-S', '--max-time', String(o.__t || (/googleapis|blogger|github/.test(url) ? 60 : 20)), '-o', TMP + '/b', '-D', TMP + '/h', '-w', '%{http_code}', '-X', (o.method || 'get').toUpperCase(), '-A', 'Mozilla/5.0 (compatible; Google-Apps-Script)'];
   if (o.followRedirects !== false) a.push('-L'); const h = Object.assign({}, o.headers || {}); let body = o.payload, ct = o.contentType;
   if (body != null && typeof body == 'object' && !Array.isArray(body) && !Buffer.isBuffer(body)) { body = new URLSearchParams(body).toString(); ct = ct || 'application/x-www-form-urlencoded'; }
   if (ct) h['Content-Type'] = ct; Object.keys(h).forEach(k => a.push('-H', k + ': ' + h[k])); if (body != null) a.push('--data-binary', '@-'); a.push(url);
