@@ -37,10 +37,10 @@ global.DriveApp = new Proxy({}, { get: () => () => { throw new Error('DriveApp n
 // Code.js load + engine patches (sheet ke neeche se kaam, taaki Apps Script se takkar na ho)
 let src = fs.readFileSync(__dirname + '/Code.js', 'utf8');
 src = src.replace(".sort((a, b) => /news\\.google/.test(a.content) - /news\\.google/.test(b.content)).slice(0, 60)", ".sort((a, b) => (/news\\.google/.test(a.content) - /news\\.google/.test(b.content)) || (b.row - a.row)).slice(0, 60)").replace("range: 'Q!C' + f[0]", "range: 'Q!C' + RMAP(f[0])").replace("(JSON.parse(UrlFetchApp.fetch(A + '?status=draft&view=ADMIN&fetchBodies=true&maxResults=500&fields=items(id,title,labels,content)', { headers: H }).getContentText()).items || [])", "[]"); // ENGINE_NO_DRAFTS: drafts sirf Apps Script dekhe
-vm.runInThisContext(src, { filename: 'Code.js' });
+global.ENG = 1; vm.runInThisContext(src, { filename: 'Code.js' });
 // row number badal sakte hain (Apps Script bhi rows delete karta hai) -> title se dobara dhoondo
 const RT = {}; const oqi = qItems; qItems = () => { const r = oqi(); r.forEach(x => RT[x.row] = x.title); return r; };
-const cur = () => { const v = JSON.parse(fetch(SA + qId() + '/values/Q!B2:B3000', { headers: { Authorization: 'Bearer ' + tok() } }).getContentText()).values || [], m = {}; v.forEach((x, i) => { if (x[0] && !m[x[0]]) m[x[0]] = i + 2; }); return m; };
+const cur = () => { const v = JSON.parse(fetch(SA + qId() + '/values/Q!B2:D3000', { headers: { Authorization: 'Bearer ' + tok() } }).getContentText()).values || [], m = {}, bl = {}; v.forEach((x, i) => { const k = !x[2] || x[2] == 'retry'; if (x[0] && (!m[x[0]] || (k && !bl[x[0]]))) { m[x[0]] = i + 2; if (k) bl[x[0]] = 1; } }); return m; };
 let CM = null; global.RMAP = r => { CM = CM || cur(); return CM[RT[r]] || 0; };
 const remap = rows => { const m = cur(); return rows.map(r => m[RT[r]]).filter(Boolean); };
 const oDel = qDel, oMark = qMark; qDel = rows => oDel(remap(rows)); qMark = (rows, st) => oMark(remap(rows), st);
