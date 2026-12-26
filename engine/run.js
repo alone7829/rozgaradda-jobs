@@ -44,7 +44,7 @@ const cur = () => { const v = JSON.parse(fetch(SA + qId() + '/values/Q!B2:D3000'
 let CM = null; global.RMAP = r => { CM = CM || cur(); return CM[RT[r]] || 0; };
 const remap = rows => { const m = cur(); return rows.map(r => m[RT[r]]).filter(Boolean); };
 const oDel = qDel, oMark = qMark; qDel = rows => oDel(remap(rows)); qMark = (rows, st) => oMark(remap(rows), st);
-qClean = qDedup = qOld = digLeft = () => { };
+const SAF = [qClean, qDedup, qOld, qRetry]; let safN = 0; qRetry = () => { if (safN++) return; const q = qDel; qDel = oDel; try { SAF.forEach(f => f()); } catch (e) { Logger.log('SAFAI ' + e.message); } finally { qDel = q; } }; qClean = qDedup = qOld = digLeft = () => { };
 // state load
 const loadState = () => { try { const g = gh('get', GHR + '/contents/engine/state.json'); if (g.getResponseCode() == 200) state = JSON.parse(Buffer.from(JSON.parse(g.getContentText()).content, 'base64').toString()); } catch (e) { } };
 loadState(); let runs = 0;
