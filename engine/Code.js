@@ -201,7 +201,7 @@ function check() { T0C = Date.now(); try { ghShare(); } catch (e) { Logger.log('
     }); log.push(n + (up ? ' (Update): ' : ' (News): ') + c);
   } catch (e) { log.push(n + ' (News): ERROR'); } });
   P.setProperty('init', '1'); P.setProperty('ninit', '1'); P.setProperty('uinit', '1');
-  news.slice(0, 50).forEach(x => x.auto ? pub(x) : (x.up && upd(x)) ? 0 : isLive(x) ? 0 : draft(x));
+  news.slice(0, 50).forEach(x => (!x.auto && x.up && upd(x)) ? 0 : isLive(x) ? 0 : qPost({ payload: JSON.stringify({ title: x.auto ? NT(x.n, x.t) : x.t, content: 'Reference: ' + x.l + '<' }) })); try { qFlush(); } catch (e) { Logger.log('QF ' + e.message); }
   if (false && news.length) MailApp.sendEmail(ME, 'RozgarAdda: ' + news.length + ' नई अपडेट – Blogger में Draft देखें', news.map(x => x.n + ': ' + x.t + (x.done ? '\n✅ Website post update hui: ' + x.done : '') + '\n' + x.l).join('\n\n'));
   khSave();  try { if (TGP.getProperty('EXP_DAY') != new Date().toDateString()) { audit(); expire(); TGP.setProperty('EXP_DAY', new Date().toDateString()); } } catch (e) { Logger.log('EXP ' + e.message); } try { fbNew(); } catch (e) { Logger.log('FB ERR ' + e.message); } try { tgNew(); } catch (e) { Logger.log('TG ERR ' + e.message.slice(0, 80)); }
   Logger.log((first ? 'PEHLI BAAR (sirf yaad kiya): ' : '') + log.join(' | '));
