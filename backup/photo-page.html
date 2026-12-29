@@ -1,0 +1,28 @@
+<div id="rz">
+<style>#rz{max-width:560px;margin:auto;font:15px/1.5 sans-serif}#rz .c{border:2px solid #1565c0;border-radius:10px;padding:14px;margin:10px 0;background:#f5f9ff}#rz select,#rz input[type=number],#rz button,#rz a.b{width:100%;padding:10px;margin:5px 0;border-radius:6px;border:1px solid #999;font-size:15px;box-sizing:border-box}#rz .r{display:flex;gap:6px}#rz button,#rz a.b{background:#1565c0;color:#fff;border:0;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none;display:block}#rz a.b{background:#2e7d32}#rz canvas{max-width:100%;border:1px dashed #555;display:block;margin:8px auto;background:#fff}#rz .i{font-weight:bold;text-align:center}#rz .n{font-size:13px;color:#555}</style>
+<div class="c"><b>1️⃣ Photo / Signature चुनें</b><input type="file" id="rzf" accept="image/*"></div>
+<div class="c"><b>2️⃣ Size चुनें</b>
+<select id="rzp"><option value="20,50,350,450">SSC Photo – 20 से 50 KB (3.5×4.5 cm)</option><option value="10,20,300,150">SSC Signature – 10 से 20 KB</option><option value="30,70,240,320">Railway RRB Photo – 30 से 70 KB</option><option value="30,70,140,60">Railway RRB Signature – 30 से 70 KB</option><option value="20,50,200,230">IBPS / Bank Photo – 20 से 50 KB</option><option value="10,20,140,60">IBPS / Bank Signature – 10 से 20 KB</option><option value="20,300,500,500">UPSC Photo – 20 से 300 KB</option><option value="10,50,0,0">Photo – 50 KB से कम</option><option value="10,100,0,0">Photo – 100 KB से कम</option><option value="5,20,0,0">Signature – 20 KB से कम</option><option value="c">✏️ अपना Size डालें</option></select>
+<div class="r" id="rzc" style="display:none"><input type="number" id="rzmin" placeholder="Min KB"><input type="number" id="rzmax" placeholder="Max KB"><input type="number" id="rzw" placeholder="Width px"><input type="number" id="rzh" placeholder="Height px"></div>
+<div class="r"><button id="rzrot">🔄 घुमाएँ</button><button id="rzgo">✅ Resize करें</button></div>
+<div class="n">Width/Height खाली या 0 हो तो फोटो का आकार वही रहेगा। Form भरने से पहले Notification में दिया Size ज़रूर मिलाएँ।</div></div>
+<div class="c"><canvas id="rzcv" width="0" height="0"></canvas><div class="i" id="rzi">यहाँ आपकी फोटो दिखेगी</div><a class="b" id="rzd" style="display:none" download="photo.jpg">⬇️ Download करें</a></div>
+<p class="n">🔒 आपकी फोटो किसी सर्वर पर नहीं जाती – सारा काम आपके मोबाइल/कंप्यूटर पर ही होता है।</p>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},img=null,rot=0;
+$('rzp').onchange=function(){$('rzc').style.display=this.value=='c'?'flex':'none'};
+$('rzf').onchange=function(){var f=this.files[0];if(!f)return;var u=URL.createObjectURL(f);img=new Image();img.onload=function(){rot=0;go()};img.src=u};
+$('rzrot').onclick=function(){if(img){rot=(rot+90)%360;go()}};$('rzgo').onclick=go;
+function go(){if(!img){$('rzi').textContent='⚠️ पहले फोटो चुनें';return}
+var v=$('rzp').value=='c'?[+$('rzmin').value||0,+$('rzmax').value||100,+$('rzw').value||0,+$('rzh').value||0]:$('rzp').value.split(',').map(Number),mn=v[0],mx=v[1],W=v[2],H=v[3];
+var sw=rot%180?img.height:img.width,sh=rot%180?img.width:img.height;if(!W||!H){W=sw;H=sh;var k=Math.min(1,1200/Math.max(W,H));W=Math.round(W*k);H=Math.round(H*k)}
+var c=$('rzcv'),x=c.getContext('2d');c.width=W;c.height=H;x.fillStyle='#fff';x.fillRect(0,0,W,H);
+var s=Math.max(W/sw,H/sh);x.save();x.translate(W/2,H/2);x.rotate(rot*Math.PI/180);x.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s);x.restore();
+var lo=0.05,hi=1,best=null,q,d,kb;for(var i=0;i<12;i++){q=(lo+hi)/2;d=c.toDataURL('image/jpeg',q);kb=Math.round(d.length*0.75/1024);if(kb>mx)hi=q;else{best=[d,kb];lo=q}}
+if(!best){best=[c.toDataURL('image/jpeg',0.05)];best[1]=Math.round(best[0].length*0.75/1024)}
+if(best[1]<mn){var b=atob(best[0].split(',')[1]),n=mn*1024-b.length+600,p='';while(n>0){var l=Math.min(65000,n);p+='\xFF\xFE'+String.fromCharCode((l+2)>>8,(l+2)&255)+' '.repeat(l);n-=l+4}best[0]='data:image/jpeg;base64,'+btoa(b.slice(0,2)+p+b.slice(2));best[1]=Math.round(best[0].length*0.75/1024)}
+$('rzd').href=best[0];$('rzd').style.display='block';
+$('rzi').innerHTML='Size: <span style="color:'+(best[1]>=mn&&best[1]<=mx?'green':'red')+'">'+best[1]+' KB</span> | '+W+'×'+H+' px'+(best[1]<mn?'<br>⚠️ Min '+mn+' KB से कम है – बड़ी/साफ फोटो चुनें':'')}
+})();
+</script>
+</div>
